@@ -4,7 +4,7 @@ import { resolve } from 'path';
 
 export default defineConfig({
     plugins: [
-        sveltekit()
+        sveltekit() as any
     ],
     resolve: {
         alias: {
