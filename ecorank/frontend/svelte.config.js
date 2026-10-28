@@ -4,14 +4,16 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-	preprocess: vitePreprocess(),
-	kit: {
-		adapter: adapter(),
-		alias: {
-			$components: 'src/components',
-			$services: 'src/services'
-		}
-	}
+    preprocess: vitePreprocess(),
+    kit: {
+        adapter: adapter({
+            runtime: 'nodejs20.x'
+        }),
+        alias: {
+            $components: 'src/components',
+            $services: 'src/services'
+        }
+    }
 };
 
 export default config;
