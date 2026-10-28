@@ -1,0 +1,190 @@
+﻿Loading svelte-check in workspace: d:\Eco_System\ecorank\frontend
+Getting Svelte diagnostics...
+
+d:\Eco_System\ecorank\frontend\[32msrc\lib\authStore.js[39m:11:29
+[31mError[39m: Parameter 'email' implicitly has an 'any' type. 
+[36m// Stub functions ΓÇö replace with real Firebase calls after configuring .env
+export async function login([35memail[36m, password) {
+  authError.set('');[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\lib\authStore.js[39m:11:36
+[31mError[39m: Parameter 'password' implicitly has an 'any' type. 
+[36m// Stub functions ΓÇö replace with real Firebase calls after configuring .env
+export async function login(email, [35mpassword[36m) {
+  authError.set('');[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\lib\authStore.js[39m:17:19
+[31mError[39m: 'e' is of type 'unknown'. 
+[36m  } catch (e) {
+    authError.set([35me[36m.message || String(e));
+    throw e;[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\lib\authStore.js[39m:22:32
+[31mError[39m: Parameter 'email' implicitly has an 'any' type. 
+[36m
+export async function register([35memail[36m, password, displayName) {
+  authError.set('');[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\lib\authStore.js[39m:22:39
+[31mError[39m: Parameter 'password' implicitly has an 'any' type. 
+[36m
+export async function register(email, [35mpassword[36m, displayName) {
+  authError.set('');[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\lib\authStore.js[39m:22:49
+[31mError[39m: Parameter 'displayName' implicitly has an 'any' type. 
+[36m
+export async function register(email, password, [35mdisplayName[36m) {
+  authError.set('');[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\lib\authStore.js[39m:27:19
+[31mError[39m: 'e' is of type 'unknown'. 
+[36m  } catch (e) {
+    authError.set([35me[36m.message || String(e));
+    throw e;[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\services\api.js[39m:4:24
+[31mError[39m: Parameter 'method' implicitly has an 'any' type. 
+[36m
+async function request([35mmethod[36m, path, body = null) {
+  const options = {[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\services\api.js[39m:4:32
+[31mError[39m: Parameter 'path' implicitly has an 'any' type. 
+[36m
+async function request(method, [35mpath[36m, body = null) {
+  const options = {[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\services\api.js[39m:9:21
+[31mError[39m: Property 'body' does not exist on type '{ method: any; headers: { 'Content-Type': string; }; }'. 
+[36m  };
+  if (body) options.[35mbody[36m = JSON.stringify(body);[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\services\api.js[39m:30:13
+[31mError[39m: Parameter 'id' implicitly has an 'any' type. 
+[36m  },
+  product: ([35mid[36m) => request('GET', `/api/products/${id}`),
+  categories: () => request('GET', '/api/categories'),[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\services\api.js[39m:33:15
+[31mError[39m: Parameter 'payload' implicitly has an 'any' type. 
+[36m
+  recommend: ([35mpayload[36m) => request('POST', '/api/recommend', payload),
+  ecorank: (payload) => request('POST', '/api/ecorank', payload),[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\services\api.js[39m:34:13
+[31mError[39m: Parameter 'payload' implicitly has an 'any' type. 
+[36m  recommend: (payload) => request('POST', '/api/recommend', payload),
+  ecorank: ([35mpayload[36m) => request('POST', '/api/ecorank', payload),
+  sustainability: (product_id) => request('POST', '/api/sustainability', { product_id }),[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\services\api.js[39m:35:20
+[31mError[39m: Parameter 'product_id' implicitly has an 'any' type. 
+[36m  ecorank: (payload) => request('POST', '/api/ecorank', payload),
+  sustainability: ([35mproduct_id[36m) => request('POST', '/api/sustainability', { product_id }),
+  sustainabilityAnalysis: () => request('GET', '/api/sustainability/analysis'),[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\services\api.js[39m:35:74
+[31mError[39m: Argument of type '{ product_id: any; }' is not assignable to parameter of type 'null | undefined'. 
+[36m  ecorank: (payload) => request('POST', '/api/ecorank', payload),
+  sustainability: (product_id) => request('POST', '/api/sustainability', [35m{ product_id }[36m),
+  sustainabilityAnalysis: () => request('GET', '/api/sustainability/analysis'),[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\services\api.js[39m:37:14
+[31mError[39m: Parameter 'payload' implicitly has an 'any' type. 
+[36m  sustainabilityAnalysis: () => request('GET', '/api/sustainability/analysis'),
+  optimize: ([35mpayload[36m) => request('POST', '/api/optimize', payload),
+  evaluation: () => request('GET', '/api/evaluation'),[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\auth\+page.svelte[39m:49:13
+[33mWarn[39m: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+[36m          <div>
+            [35m<label style="font-size:0.75rem; color:#94a3b8; display:block; margin-bottom:4px;">Display Name</label>[36m
+            <input class="input" type="text" placeholder="Your name" bind:value={displayName} />[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\auth\+page.svelte[39m:54:11
+[33mWarn[39m: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+[36m        <div>
+          [35m<label style="font-size:0.75rem; color:#94a3b8; display:block; margin-bottom:4px;">Email</label>[36m
+          <input class="input" type="email" placeholder="you@example.com" bind:value={email} required />[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\auth\+page.svelte[39m:58:11
+[33mWarn[39m: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+[36m        <div>
+          [35m<label style="font-size:0.75rem; color:#94a3b8; display:block; margin-bottom:4px;">Password</label>[36m
+          <input class="input" type="password" placeholder="ΓÇóΓÇóΓÇóΓÇóΓÇóΓÇóΓÇóΓÇó" bind:value={password} required />[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\ecorank\+page.svelte[39m:77:7
+[33mWarn[39m: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+[36m    <div style="position:relative;">
+      [35m<label style="font-size:0.75rem; color:#94a3b8; display:block; margin-bottom:4px;">Select Product</label>[36m
+      <input class="input" type="text" placeholder="Search products..." bind:value={searchQuery} oninput={searchProducts} />[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\ecorank\+page.svelte[39m:89:7
+[33mWarn[39m: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+[36m    <div style="text-align:center; min-width:80px;">
+      [35m<label style="font-size:0.75rem; color:#94a3b8; display:block; margin-bottom:4px;">Top K: {topK}</label>[36m
+      <input type="range" min="5" max="20" bind:value={topK} style="accent-color:#22c55e; width:80px;" />[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\ecorank\+page.svelte[39m:93:7
+[33mWarn[39m: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+[36m    <div>
+      [35m<label style="font-size:0.75rem; color:#94a3b8; display:block; margin-bottom:4px;">Sort By</label>[36m
+      <select class="select" style="width:160px;" bind:value={sortBy}>[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\methodology\+page.svelte[39m:53:5
+[33mWarn[39m: `<div>` with a mouseenter or mouseleave handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions (svelte)
+[36m  {#each sections as sec}
+    [35m<div class="card" style="transition:border-color 0.3s;" onmouseenter={(e: any) => e.currentTarget.style.borderColor='rgba(22,101,52,0.4)'} onmouseleave={(e: any) => e.currentTarget.style.borderColor='#1e293b'}>
+      <h2 style="font-weight:600; color:white; margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+        <span style="font-size:1.1rem;">{sec.icon}</span>{sec.title}
+      </h2>
+      <pre style="font-size:0.8rem; color:#94a3b8; white-space:pre-wrap; font-family:'Inter',sans-serif; line-height:1.6; margin:0;">{sec.content}</pre>
+    </div>[36m
+  {/each}[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\recommend\+page.svelte[39m:115:9
+[33mWarn[39m: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+[36m      <div>
+        [35m<label style="font-size:0.75rem; color:#94a3b8; display:block; margin-bottom:4px;">Category Filter</label>[36m
+        <select class="select" bind:value={selectedCategory}>[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\recommend\+page.svelte[39m:124:9
+[33mWarn[39m: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+[36m      <div>
+        [35m<label style="font-size:0.75rem; color:#94a3b8; display:block; margin-bottom:4px;">User ID (optional)</label>[36m
+        <input class="input" type="text" placeholder="For personalized CF..." bind:value={userId} />[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\recommend\+page.svelte[39m:128:9
+[33mWarn[39m: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+[36m      <div>
+        [35m<label style="font-size:0.75rem; color:#94a3b8; display:block; margin-bottom:4px;">Preference Keywords</label>[36m
+        <input class="input" type="text" placeholder="organic, recycled, bamboo..." bind:value={prefKeywords} />[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\recommend\+page.svelte[39m:132:9
+[33mWarn[39m: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+[36m      <div>
+        [35m<label style="font-size:0.75rem; color:#94a3b8; display:block; margin-bottom:4px;">Top K: <span style="color:white; font-family:monospace;">{topK}</span></label>[36m
+        <input type="range" min="1" max="20" bind:value={topK} style="width:100%; accent-color:#22c55e;" />[39m
+
+d:\Eco_System\ecorank\frontend\[32msrc\routes\recommend\+page.svelte[39m:136:9
+[33mWarn[39m: A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control (svelte)
+[36m      <div>
+        [35m<label style="font-size:0.75rem; color:#94a3b8; display:block; margin-bottom:4px;">Content ╬▒: <span style="color:white; font-family:monospace;">{(alpha*100).toFixed(0)}%</span> &nbsp; Collaborative: {((1-alpha)*100).toFixed(0)}%</label>[36m
+        <input type="range" min="0" max="1" step="0.05" bind:value={alpha} style="width:100%; accent-color:#3b82f6;" />[39m
+
+====================================
+[31msvelte-check found 16 errors and 12 warnings in 6 files
+[39m

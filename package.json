@@ -1,0 +1,20 @@
+{
+  "name": "eco-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EcoRank Framework Root Workspace",
+  "scripts": {
+    "dev": "npm --prefix ecorank/frontend run dev:all",
+    "start": "npm --prefix ecorank/frontend run dev:all",
+    "dev:all": "npm --prefix ecorank/frontend run dev:all",
+    "dev:frontend": "npm --prefix ecorank/frontend run dev",
+    "dev:backend": "npm --prefix ecorank/frontend run dev:backend",
+    "train": "npm --prefix ecorank/frontend run train",
+    "build": "npm --prefix ecorank/frontend run build",
+    "preview": "npm --prefix ecorank/frontend run preview",
+    "check": "npm --prefix ecorank/frontend run check"
+  },
+  "workspaces": [
+    "ecorank/frontend"
+  ]
+}

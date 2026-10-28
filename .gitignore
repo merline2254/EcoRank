@@ -1,0 +1,16 @@
+portable_python/
+AmazonReviews2023-main/
+data/
+.pytest_cache/
+.vscode/
+node_modules/
+.svelte-kit/
+build/
+*.pyc
+__pycache__/
+ecorank/models/
+*.parquet
+*.npz
+*.npy
+*.pkl
+ecorank/models/
