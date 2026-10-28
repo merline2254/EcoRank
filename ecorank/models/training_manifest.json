@@ -1,0 +1,32 @@
+{
+  "dataset_source": "Amazon Reviews 2023 (McAuley-Lab/Amazon-Reviews-2023)",
+  "dataset_id": "McAuley-Lab/Amazon-Reviews-2023",
+  "created_at_utc": "2026-10-27T15:12:29.157591+00:00",
+  "dataset": {
+    "n_products": 3000,
+    "n_users": 28271,
+    "n_reviews": 29586,
+    "n_categories": 3,
+    "n_products_with_reviews": 1485,
+    "products_per_category": {
+      "Home_and_Kitchen": 1000,
+      "Beauty_and_Personal_Care": 1000,
+      "Patio_Lawn_and_Garden": 1000
+    },
+    "reviews_per_category": {
+      "Patio, Lawn & Garden": 9934,
+      "Home & Kitchen": 9911,
+      "Beauty & Personal Care": 9741
+    }
+  },
+  "training_reviews": 29463,
+  "held_out_reviews": 123,
+  "positive_users_evaluated": 99,
+  "split_strategy": "Per-user chronological leave-last-out; relevant rating >= 4",
+  "evaluation_k": [
+    5,
+    10
+  ],
+  "evaluation_note": "Content-based relevance uses a text profile of the user's training history, excludes seen items, and evaluates only held-out ratings >= 4. Bayesian rating inputs are recomputed from the training split.",
+  "sustainability_note": "Sustainability values are keyword-derived proxy scores, not environmental certifications or measured lifecycle impacts."
+}

@@ -1,0 +1,42 @@
+{
+  "5": {
+    "Popularity Baseline": {
+      "Precision@5": 0.0263,
+      "Recall@5": 0.1313,
+      "F1@5": 0.0438,
+      "NDCG@5": 0.0808,
+      "HitRate@5": 0.1313,
+      "AvgSustainability@5": 0.0278,
+      "AvgEcoGain@5": 0.0
+    },
+    "Content-Knowledge Hybrid (EcoRank)": {
+      "Precision@5": 0.004,
+      "Recall@5": 0.0202,
+      "F1@5": 0.0067,
+      "NDCG@5": 0.0145,
+      "HitRate@5": 0.0202,
+      "AvgSustainability@5": 0.0113,
+      "AvgEcoGain@5": -59.35
+    }
+  },
+  "10": {
+    "Popularity Baseline": {
+      "Precision@10": 0.0222,
+      "Recall@10": 0.2222,
+      "F1@10": 0.0404,
+      "NDCG@10": 0.111,
+      "HitRate@10": 0.2222,
+      "AvgSustainability@10": 0.0574,
+      "AvgEcoGain@10": 0.0
+    },
+    "Content-Knowledge Hybrid (EcoRank)": {
+      "Precision@10": 0.002,
+      "Recall@10": 0.0202,
+      "F1@10": 0.0037,
+      "NDCG@10": 0.0145,
+      "HitRate@10": 0.0202,
+      "AvgSustainability@10": 0.0113,
+      "AvgEcoGain@10": -80.31
+    }
+  }
+}
