@@ -10,6 +10,7 @@ Architecture: Cascaded Content-Knowledge Hybrid (CF removed).
 """
 import logging
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -18,8 +19,9 @@ from app.recommenders.cascaded_hybrid import ContentKnowledgeRecommender
 from app.sustainability.scorer import SustainabilityScorer
 
 logger = logging.getLogger(__name__)
-MODELS_DIR = Path(__file__).resolve().parents[3] / "models"
-PROCESSED_DIR = Path(__file__).resolve().parents[3] / "data" / "processed"
+PROJECT_DIR = Path(__file__).resolve().parents[3]
+MODELS_DIR = Path(os.getenv("MODELS_DIR", PROJECT_DIR / "models"))
+PROCESSED_DIR = Path(os.getenv("PROCESSED_DIR", PROJECT_DIR / "data" / "processed"))
 
 
 class ModelManager:

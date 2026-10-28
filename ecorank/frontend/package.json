@@ -9,7 +9,7 @@
     "dev:all": "concurrently -n \"backend,frontend\" -c \"blue,green\" \"npm run dev:backend\" \"vite dev\"",
     "train": "cd ../backend && .\\venv\\Scripts\\python.exe train_models.py",
     "build": "vite build",
-    "preview": "vite preview",
+    "preview": "node build/index.js",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"

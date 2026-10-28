@@ -1,6 +1,7 @@
 """Train EcoRank on authentic Amazon Reviews 2023 data by default."""
 import argparse
 import json
+import os
 import sys
 import logging
 from datetime import datetime, timezone
@@ -16,9 +17,9 @@ logger = logging.getLogger(__name__)
 
 BACKEND_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BACKEND_DIR.parent
-PROCESSED_DIR = PROJECT_DIR / "data" / "processed"
+PROCESSED_DIR = Path(os.getenv("PROCESSED_DIR", PROJECT_DIR / "data" / "processed"))
 REAL_DATA_DIR = PROCESSED_DIR / "amazon2023_real"
-MODELS_DIR = PROJECT_DIR / "models"
+MODELS_DIR = Path(os.getenv("MODELS_DIR", PROJECT_DIR / "models"))
 
 sys.path.insert(0, str(BACKEND_DIR))
 sys.path.insert(0, str(PROJECT_DIR))

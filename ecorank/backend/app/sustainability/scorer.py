@@ -14,6 +14,7 @@ Evaluates text against 8 environmental indicators:
 DISCLAIMER: These are derived proxy scores, NOT official environmental certifications.
 """
 import logging
+import os
 import re
 import numpy as np
 import pandas as pd
@@ -22,7 +23,8 @@ from pathlib import Path
 from typing import Dict, List
 
 logger = logging.getLogger(__name__)
-MODELS_DIR = Path(__file__).resolve().parents[3] / "models"
+PROJECT_DIR = Path(__file__).resolve().parents[3]
+MODELS_DIR = Path(os.getenv("MODELS_DIR", PROJECT_DIR / "models"))
 
 
 ENVIRONMENTAL_INDICATORS = {

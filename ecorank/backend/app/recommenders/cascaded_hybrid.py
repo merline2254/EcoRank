@@ -27,6 +27,7 @@ Justification for removing sparse user-user CF
   dominates and suppresses cold-start sustainable alternatives.
 """
 import logging
+import os
 import joblib
 import json
 import re
@@ -40,7 +41,8 @@ from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 from scipy.sparse import save_npz, load_npz
 
 logger = logging.getLogger(__name__)
-MODELS_DIR = Path(__file__).resolve().parents[3] / "models"
+PROJECT_DIR = Path(__file__).resolve().parents[3]
+MODELS_DIR = Path(os.getenv("MODELS_DIR", PROJECT_DIR / "models"))
 
 # ---------------------------------------------------------------------------
 # Global Domain Ontology – Knowledge-Based Eco-Scorer
