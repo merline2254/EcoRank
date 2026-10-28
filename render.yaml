@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ecorank-api
+    runtime: docker
+    rootDir: ecorank/backend
+    dockerfilePath: Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: MODELS_DIR
+        value: /models
+      - key: PROCESSED_DIR
+        value: /models/data/processed
+      - key: ALLOWED_ORIGINS
+        value: '*'
+    disk:
+      name: ecorank-models
+      mountPath: /models
+      sizeGB: 5

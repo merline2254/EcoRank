@@ -3,7 +3,7 @@ FROM python:3.11-slim
 WORKDIR /app
 
 ENV MODELS_DIR=/models
-ENV PROCESSED_DIR=/data/processed
+ENV PROCESSED_DIR=/models/data/processed
 
 # Install system dependencies
 RUN (apt-get update --fix-missing || apt-get update) && apt-get install -y --no-install-recommends \
