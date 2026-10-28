@@ -8,11 +8,26 @@ POST /api/recommend
 POST /api/ecorank
   Alias for /api/recommend (backward-compatible path used by Svelte frontend).
 """
+import logging
 from fastapi import APIRouter, HTTPException
+import numpy as np
 from app.models.schemas import SearchRecommendRequest
 from app.services.model_manager import model_manager
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
+
+
+def json_safe(value):
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, dict):
+        return {key: json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple, set)):
+        return [json_safe(item) for item in value]
+    return value
 
 
 def to_product_contract(recommendations: list[dict]) -> list[dict]:
@@ -66,14 +81,18 @@ def _run_recommendation(
         # Identify Pareto optimal subset
         pareto_items = [r for r in recs if r.get("is_pareto")]
 
+        safe_recs = json_safe(recs)
+        safe_pareto_items = json_safe(pareto_items)
+        safe_weights = json_safe(weights_used)
+
         return {
             "status": "success",
-            "count": len(recs),
-            "products": to_product_contract(recs),
+            "count": len(safe_recs),
+            "products": json_safe(to_product_contract(safe_recs)),
             "query": query.strip(),
-            "weights_used": weights_used,
-            "recommendations": recs,
-            "pareto_optimal_products": pareto_items,
+            "weights_used": safe_weights,
+            "recommendations": safe_recs,
+            "pareto_optimal_products": safe_pareto_items,
             "total": len(recs),
             "architecture": "Cascaded Content-Knowledge Hybrid",
         }
@@ -81,6 +100,7 @@ def _run_recommendation(
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
+        logger.exception("Recommendation request failed for query %r", query)
         raise HTTPException(
             status_code=500,
             detail=f"Recommendation error: {str(e)}"

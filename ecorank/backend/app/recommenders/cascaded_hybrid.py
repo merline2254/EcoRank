@@ -462,16 +462,20 @@ class ContentKnowledgeRecommender:
                 )
                 for term in query_terms
             ]
-            if any(len(indices) == 0 for indices in token_postings):
-                return []
             token_postings.sort(key=len)
-            candidate_indices = token_postings[0]
-            for indices in token_postings[1:]:
+            candidate_indices = np.intersect1d(
+                token_postings[0], token_postings[1], assume_unique=True
+            ) if len(token_postings) >= 2 else np.empty(0, dtype=np.int32)
+            for indices in token_postings[2:]:
                 candidate_indices = np.intersect1d(
                     candidate_indices, indices, assume_unique=True
                 )
-                if len(candidate_indices) == 0:
-                    return []
+            if len(candidate_indices) == 0:
+                # Broaden multi-word intent searches instead of returning no products
+                # when words occur in separate title/body positions.
+                candidate_indices = np.union1d(token_postings[0], token_postings[-1])
+                for indices in token_postings[1:-1]:
+                    candidate_indices = np.union1d(candidate_indices, indices)
         if len(candidate_indices) == 0:
             return []
 
@@ -484,12 +488,8 @@ class ContentKnowledgeRecommender:
             )
             for tokens in title_sequences
         ], dtype=float)
-        if len(normalized_query_terms) > 1:
-            exact_phrase_mask = phrase_present.astype(bool)
-            candidate_indices = candidate_indices[exact_phrase_mask]
-            phrase_present = phrase_present[exact_phrase_mask]
-            if len(candidate_indices) == 0:
-                return []
+        if len(normalized_query_terms) > 1 and len(candidate_indices) == 0:
+            return []
         if len(normalized_query_terms) == 1:
             title_match_mask = np.asarray([
                 normalized_query_terms[0] in self._title_token_sets[index]
