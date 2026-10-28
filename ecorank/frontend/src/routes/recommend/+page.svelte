@@ -231,17 +231,6 @@
         <input type="range" min="1" max="20" bind:value={topK} style="width:100%; accent-color:#16a34a;" />
       </div>
 
-      <!-- Eco keywords hint from preferences -->
-      {#if ecoKeywords}
-        <div style="font-size:0.7rem; color:#64748b; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:6px; padding:6px 10px;">
-          <span style="font-weight:600; color:#15803d;">Active eco keywords:</span> {ecoKeywords}
-        </div>
-      {/if}
-
-      <!-- Architecture badge -->
-      <div style="padding:6px 8px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; font-size:0.68rem; color:#1e40af;">
-        <strong>Architecture:</strong> TF-IDF Cosine (S<sub>rel</sub>) + tanh Eco-Score + Bayesian WR + L1-Norm Weights + 2D Pareto
-      </div>
     </div>
 
     <!-- L1-Normalised 4-Weight Objective Panel -->
